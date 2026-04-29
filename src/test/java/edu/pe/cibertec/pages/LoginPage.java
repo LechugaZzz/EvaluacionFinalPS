@@ -61,6 +61,31 @@ public class LoginPage {
         clickLoginButton();
     }
 
+    public boolean isLoginScreenDisplayed() {
+        try {
+            WebElement emailField = driver.findElement(
+                    AppiumBy.androidUIAutomator(
+                            "new UiSelector().className(\"android.widget.EditText\").instance(0)"
+                    )
+            );
+            return emailField.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isErrorMessageDisplayed() {
+        try {
+            WebElement errorMessage = driver.findElement(
+                    AppiumBy.androidUIAutomator(
+                            "new UiSelector().className(\"android.widget.TextView\").textContains(\"error\")"
+                    )
+            );
+            return errorMessage.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
 
 }
